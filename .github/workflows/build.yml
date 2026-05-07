@@ -1,0 +1,19 @@
+name: Accion con PHP
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  correr-script:
+    runs-on: ubuntu-latest
+    container:
+      image: php:8.2-cli
+
+    steps:
+      - name: Checkout del repositorio
+        uses: actions/checkout@v3
+
+      - name: Correr script PHP
+        run: php script.php
